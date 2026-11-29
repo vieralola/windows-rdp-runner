@@ -248,6 +248,14 @@ jobs:
         $connectionInfo | Out-File -FilePath "tailscale_rdp_info.txt" -Encoding UTF8
       shell: powershell
 
+    - name: Upload RDP Connection Info
+      uses: actions/upload-artifact@v4
+      with:
+        name: rdp-connection
+        path: tailscale_rdp_info.txt
+        retention-days: 1
+        if-no-files-found: error
+
     - name: Display System Information
       run: |
         Write-Host "=== System Information ==="
