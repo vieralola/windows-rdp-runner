@@ -76,7 +76,6 @@ jobs:
         
         Write-Host "Remote Desktop enabled successfully"
         Write-Host "Username: $env:RDP_USER"
-        Write-Host "Password: $env:RDP_PASS"
       shell: powershell
 
     - name: Start Chrome with CDP
@@ -205,8 +204,12 @@ jobs:
         
         Write-Host "Setting up Tailscale port forward for CDP..."
         $env:PATH = "$env:PATH;C:\Program Files\Tailscale"
-        & "C:\Program Files\Tailscale\tailscale.exe" serve --tcp 9222 tcp://localhost:9222
-        Write-Host "Tailscale port forward configured"
+        Start-Process -FilePath "C:\Program Files\Tailscale\tailscale.exe" `
+          -ArgumentList @("serve", "--tcp", "9222", "tcp://localhost:9222") `
+          -WindowStyle Hidden
+
+        Start-Sleep -Seconds 3
+        Write-Host "Tailscale port forward started in background"
       shell: powershell
 
     - name: Get Tailscale IP and Display Connection Info
@@ -225,7 +228,6 @@ jobs:
         ==========================================
         Tailscale IP: $tailscaleIP
         Username: $env:RDP_USER
-        Password: $env:RDP_PASS
         ==========================================
         
         How to connect:
